@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "219569181962",
+    "project_id": "davidalpha-98ab8",
+    "storage_bucket": "davidalpha-98ab8.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:219569181962:android:63071ac4ed6b5b607856f3",
+        "android_client_info": {
+          "package_name": "com.example.davidalfa"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD4_JQIxsTSOmKLYrFqMsi3mM36B2L3ps4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -111,7 +111,7 @@ public class SensorActivity extends AppCompatActivity {
         } else if (tit.equals("IM")) {
             shaw = new Intent(this, AIActivity.class);
         } else if (tit.equals("JSON")) {
-            //shaw = new Intent(this, Filter.class);
+            shaw = new Intent(this, JSONactivity.class);
         } else if (tit.equals("Sensor")) {
             shaw = new Intent(this, SensorActivity.class);
         } else if (tit.equals("Broadcast")) {
