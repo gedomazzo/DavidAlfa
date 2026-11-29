@@ -57,7 +57,7 @@ public class MainActivity extends AppCompatActivity{
         } else if (tit.equalsIgnoreCase("IM")) {
             shaw = new Intent(this, AIActivity.class);
         } else if (tit.equalsIgnoreCase("JSON")) {
-            shaw = new Intent(this, AIActivity.class);
+            shaw = new Intent(this, JSONactivity.class);
         } else if (tit.equalsIgnoreCase("Sensor")) {
             shaw = new Intent(this, SensorActivity.class);
         } else if (tit.equalsIgnoreCase("Broadcast")) {

@@ -28,7 +28,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center"
-        android:text="press start to checking connection" />
+        android:text="press start to check the connection" />
 
     <Button
         android:id="@+id/finish"
