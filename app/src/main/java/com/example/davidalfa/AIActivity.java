@@ -1,25 +1,18 @@
 package com.example.davidalfa;
 
 import android.content.Intent;
-import android.net.Uri;
 import android.os.Bundle;
-import android.provider.MediaStore;
-import android.util.Log;
 import android.view.Menu;
+import android.view.MenuItem;
 import android.view.View;
 import android.widget.TextView;
 
-import androidx.activity.result.ActivityResultLauncher;
-import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
-
-import java.io.ByteArrayOutputStream;
-import java.io.InputStream;
 
 public class AIActivity extends AppCompatActivity {
 
-    TextView TV;
-    private ActivityResultLauncher<Intent> videoCaptureLauncher;
+    private TextView TV;
+    private VideoGetter videoGetter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -27,86 +20,60 @@ public class AIActivity extends AppCompatActivity {
         setContentView(R.layout.activity_aiactivity);
         TV = findViewById(R.id.TV);
 
-        videoCaptureLauncher = registerForActivityResult(
-                new ActivityResultContracts.StartActivityForResult(),
-                result -> {
-                    if (result.getResultCode() == RESULT_OK && result.getData() != null) {
-                        Uri videoUri = result.getData().getData();
-                        if (videoUri != null) {
-                            processSelectedUri(videoUri);
-                        }
-                    }
-                }
-        );
-    }
-
-    private void processSelectedUri(Uri uri) {
-        TV.setText("Reading video file...");
-
-        new Thread(() -> {
-            try (InputStream inputStream = getContentResolver().openInputStream(uri);
-                 ByteArrayOutputStream byteBuffer = new ByteArrayOutputStream()) {
-
-                byte[] buffer = new byte[8192];
-                int len;
-                while ((len = inputStream.read(buffer)) != -1) {
-                    byteBuffer.write(buffer, 0, len);
-                }
-
-                byte[] videoBytes = byteBuffer.toByteArray();
-                String mimeType = getContentResolver().getType(uri);
-                if (mimeType == null) mimeType = "video/mp4";
-
-                runOnUiThread(() -> TV.setText("Uploading video to Gemini (" + (videoBytes.length / (1024 * 1024)) + " MB)..."));
-
-                GeminiCallbackInstace callback = new GeminiCallbackInstace(TV);
-                GeminiManager.getInstance().analyzePhysicsVideo(videoBytes, mimeType, callback);
-
-            } catch (Exception e) {
-                Log.e("fds", "Error reading video file", e);
-                runOnUiThread(() -> TV.setText("Error reading video: " + e.getMessage()));
-            }
-        }).start();
+        // VideoGetter handles video picking and byte extraction for any activity
+        videoGetter = new VideoGetter(this);
     }
 
     public void lanch(View view) {
-        Intent takeVideoIntent = new Intent(MediaStore.ACTION_VIDEO_CAPTURE);
-        videoCaptureLauncher.launch(takeVideoIntent);
+        TV.setText("Opening camera...");
+
+        // Launch camera picker; once ready, retrieve video data via getters
+        videoGetter.launch(new Runnable() {
+            @Override
+            public void run() {
+                byte[] bytes = videoGetter.getVideoBytes();
+                String mimeType = videoGetter.getMimeType();
+
+                if (bytes != null) {
+                    TV.setText("Uploading video to Gemini (" + (bytes.length / (1024 * 1024)) + " MB)...");
+
+                    GeminiCallbackInstace callback = new GeminiCallbackInstace(TV);
+                    GeminiManager.getInstance().analyzePhysicsVideo(bytes, mimeType, callback);
+                } else {
+                    TV.setText("Failed to load video bytes.");
+                }
+            }
+        });
     }
 
-
     @Override
-    public boolean onCreateOptionsMenu(Menu menu){
-        //menu.add(1 , 1, 100, "Graph");
+    public boolean onCreateOptionsMenu(Menu menu) {
         menu.add(1, 1, 200, "AI");
         menu.add(1, 1, 300, "IM");
-        menu.add(1 , 1, 400, "JSON");
+        menu.add(1, 1, 400, "JSON");
         menu.add(1, 1, 500, "Sensor");
         menu.add(1, 1, 600, "Broadcast");
         return super.onCreateOptionsMenu(menu);
     }
 
-    public boolean onOptionsItemSelected(android.view.MenuItem item) {
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
         String tit = item.getTitle().toString();
+        Intent intent;
 
-        Intent shaw;
-
-        if (tit.equalsIgnoreCase("AI")) {
-            shaw = new Intent(this, AIActivity.class);
-        } else if (tit.equalsIgnoreCase("IM")) {
-            shaw = new Intent(this, AIActivity.class);
+        if (tit.equalsIgnoreCase("AI") || tit.equalsIgnoreCase("IM")) {
+            intent = new Intent(this, AIActivity.class);
         } else if (tit.equalsIgnoreCase("JSON")) {
-            shaw = new Intent(this, JSONactivity.class);
+            intent = new Intent(this, JSONactivity.class);
         } else if (tit.equalsIgnoreCase("Sensor")) {
-            shaw = new Intent(this, SensorActivity.class);
+            intent = new Intent(this, SensorActivity.class);
         } else if (tit.equalsIgnoreCase("Broadcast")) {
-            shaw = new Intent(this, BrodcasterActivity.class);
+            intent = new Intent(this, BrodcasterActivity.class);
         } else {
-            shaw = new Intent(this, MainActivity.class);
+            intent = new Intent(this, MainActivity.class);
         }
-        startActivity(shaw);
+        startActivity(intent);
 
         return super.onOptionsItemSelected(item);
     }
-
 }
