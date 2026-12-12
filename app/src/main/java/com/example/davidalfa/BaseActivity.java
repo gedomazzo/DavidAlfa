@@ -14,6 +14,7 @@ public class BaseActivity extends AppCompatActivity {
 
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
+        menu.add(1, 1, 100, "Chart");
         menu.add(1, 1, 200, "AI");
         menu.add(1, 1, 300, "IM");
         menu.add(1, 1, 400, "JSON");
@@ -25,22 +26,27 @@ public class BaseActivity extends AppCompatActivity {
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
         String title = item.getTitle().toString();
-        Intent intent;
+        Class<?> targetClass = null;
 
-        if (title.equalsIgnoreCase("AI")) {
-            intent = new Intent(this, AIActivity.class);
+        if (title.equalsIgnoreCase("Chart")) {
+            targetClass = ChartActivity.class;
+        } else if (title.equalsIgnoreCase("AI")) {
+            targetClass = AIActivity.class;
         } else if (title.equalsIgnoreCase("IM")) {
-            intent = new Intent(this, MLactivity.class);
+            targetClass = MLactivity.class;
         } else if (title.equalsIgnoreCase("JSON")) {
-            intent = new Intent(this, JSONactivity.class);
+            targetClass = JSONactivity.class;
         } else if (title.equalsIgnoreCase("Sensor")) {
-            intent = new Intent(this, SensorActivity.class);
+            targetClass = SensorActivity.class;
         } else if (title.equalsIgnoreCase("Broadcast")) {
-            intent = new Intent(this, BrodcasterActivity.class);
-        } else {
-            intent = new Intent(this, ChartActivity.class);
+            targetClass = BrodcasterActivity.class;
         }
-        startActivity(intent);
+
+        // Check if the target activity is different from the current active activity
+        if (targetClass != null && !this.getClass().equals(targetClass)) {
+            Intent intent = new Intent(this, targetClass);
+            startActivity(intent);
+        }
 
         return super.onOptionsItemSelected(item);
     }
