@@ -1,4 +1,4 @@
-package com.example.davidalfa;
+package com.example.davidalfa.AI;
 
 public interface GeminiCallback {
     public void onSuccess(String result);

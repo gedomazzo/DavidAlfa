@@ -1,7 +1,8 @@
-package com.example.davidalfa;
+package com.example.davidalfa.AI;
 
 import androidx.annotation.NonNull;
 
+import com.example.davidalfa.BuildConfig;
 import com.google.ai.client.generativeai.GenerativeModel;
 import com.google.ai.client.generativeai.type.BlobPart;
 import com.google.ai.client.generativeai.type.Content;
@@ -367,7 +368,7 @@ public class GeminiManager {
             "\n IT IS OKAY TO SAY THAT THE EVENT CANT BE DESCRIBED BY NEWTON MECANICS. IF THE EVENT ISNT RELATED TO PHYSICS JUST SAY 'sorry but i cant help you with that event' ";
 
     private GeminiManager(){
-        gemini = new GenerativeModel("gemini-3.5-flash", BuildConfig.Gemini_API_Key);
+        gemini = new GenerativeModel("gemini-3.8-flash", BuildConfig.Gemini_API_Key);
     }
 
 

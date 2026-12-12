@@ -14,7 +14,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.AppCompat.DayNight.DarkActionBar">
         <activity
-            android:name=".MainActivity"
+            android:name=".ChartActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
@@ -24,11 +24,11 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".SensorActivity"
+            android:name=".Sensor.SensorActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".AIActivity"
+            android:name=".AI.AIActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
@@ -36,10 +36,6 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
-        <receiver
-            android:name=".WiFiReciver"
-            android:enabled="true"
-            android:exported="true" />
         <receiver
             android:name=".NetworkReciever"
             android:enabled="true"
@@ -50,7 +46,7 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".MLactivity"
+            android:name=".ML.MLactivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
     </application>

@@ -3,6 +3,8 @@ package com.example.davidalfa;
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.Bitmap;
+import android.media.MediaMetadataRetriever;
 import android.net.Uri;
 import android.provider.MediaStore;
 import android.util.Log;
@@ -16,6 +18,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
+import java.util.ArrayList;
 
 public class VideoGetter {
 
@@ -28,6 +31,11 @@ public class VideoGetter {
     private byte[] videoBytes;
     private String mimeType;
     private Runnable onReadyCallback;
+
+    public interface FramesCallback {
+        void onFramesReady(ArrayList<Bitmap> frames);
+        void onError(Exception e);
+    }
 
     public static class CaptureContract extends ActivityResultContract<Void, Uri> {
         @NonNull
@@ -53,6 +61,10 @@ public class VideoGetter {
             public void onActivityResult(Uri uri) {
                 if (uri != null) {
                     videoUri = uri;
+                    mimeType = activity.getContentResolver().getType(uri);
+                    if (mimeType == null) {
+                        mimeType = "video/mp4";
+                    }
                     loadVideoBytes(uri);
                 } else {
                     Log.d(TAG, "Video capture cancelled.");
@@ -61,14 +73,16 @@ public class VideoGetter {
         });
     }
 
+    // Launch camera and execute onReady Runnable when video bytes are loaded
     public void launch(Runnable onReady) {
         this.onReadyCallback = onReady;
-        Log.d(TAG, "Launching camera...");
+        Log.d(TAG, "Launching camera with callback");
         videoLauncher.launch(null);
     }
 
+    // Launch camera without any callback
     public void launch() {
-        launch(null);
+        videoLauncher.launch(null);
     }
 
     private void loadVideoBytes(final Uri uri) {
@@ -92,11 +106,6 @@ public class VideoGetter {
                     }
 
                     videoBytes = byteBuffer.toByteArray();
-                    mimeType = activity.getContentResolver().getType(uri);
-                    if (mimeType == null) {
-                        mimeType = "video/mp4";
-                    }
-
                     Log.d(TAG, "Successfully loaded video (" + (videoBytes.length / (1024 * 1024)) + " MB)");
 
                     if (onReadyCallback != null) {
@@ -116,7 +125,77 @@ public class VideoGetter {
         thread.start();
     }
 
-    // --- Getters ---
+    // Extracts video frames synchronously using fast keyframe sync and optional scaling
+    public ArrayList<Bitmap> getFrames(Context context, int fps) {
+        ArrayList<Bitmap> frames = new ArrayList<>();
+        MediaMetadataRetriever retriever = new MediaMetadataRetriever();
+
+        try {
+            retriever.setDataSource(context, this.videoUri);
+
+            String durationStr = retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION);
+            if (durationStr == null) return frames;
+
+            long durationMs = Long.parseLong(durationStr);
+            long intervalUs = 1000000L / Math.max(1, fps);
+
+            for (long timeUs = 0; timeUs < durationMs * 1000; timeUs += intervalUs) {
+                Bitmap frame = null;
+                if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O_MR1) {
+                    // Fast scaled decoding to prevent OutOfMemory and speed up frame extraction
+                    frame = retriever.getScaledFrameAtTime(timeUs, MediaMetadataRetriever.OPTION_CLOSEST_SYNC, 640, 480);
+                } else {
+                    frame = retriever.getFrameAtTime(timeUs, MediaMetadataRetriever.OPTION_CLOSEST_SYNC);
+                }
+
+                if (frame != null) {
+                    frames.add(frame);
+                }
+            }
+
+            Log.d(TAG, "Extracted " + frames.size() + " frames at " + fps + " FPS.");
+
+        } catch (Exception e) {
+            Log.e(TAG, "Error extracting frames", e);
+        } finally {
+            try {
+                retriever.release();
+            } catch (Exception ignored) {}
+        }
+
+        return frames;
+    }
+
+    // Extracts video frames in background thread and passes result to UI thread safely
+    public void getFramesAsync(final Context context, final int fps, final FramesCallback callback) {
+        Thread thread = new Thread(new Runnable() {
+            @Override
+            public void run() {
+                try {
+                    final ArrayList<Bitmap> frames = getFrames(context, fps);
+                    activity.runOnUiThread(new Runnable() {
+                        @Override
+                        public void run() {
+                            if (callback != null) {
+                                callback.onFramesReady(frames);
+                            }
+                        }
+                    });
+                } catch (final Exception e) {
+                    Log.e(TAG, "Error extracting frames", e);
+                    activity.runOnUiThread(new Runnable() {
+                        @Override
+                        public void run() {
+                            if (callback != null) {
+                                callback.onError(e);
+                            }
+                        }
+                    });
+                }
+            }
+        });
+        thread.start();
+    }
 
     public Uri getVideoUri() {
         return videoUri;
