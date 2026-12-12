@@ -1,4 +1,4 @@
-package com.example.davidalfa;
+package com.example.davidalfa.Sensor;
 
 import android.content.Context;
 import android.hardware.Sensor;

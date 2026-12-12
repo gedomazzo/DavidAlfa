@@ -1,20 +1,16 @@
 package com.example.davidalfa;
 
-import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
-import android.view.Menu;
 import android.view.View;
 import android.widget.EditText;
-
-import androidx.appcompat.app.AppCompatActivity;
 
 import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.util.HashMap;
 
-public class JSONactivity extends AppCompatActivity {
+public class JSONactivity extends BaseActivity {
 
     EditText a, b, c;
     double num_a, num_b, num_c;
@@ -89,40 +85,4 @@ public class JSONactivity extends AppCompatActivity {
             }
         });
     }
-
-
-    @Override
-    public boolean onCreateOptionsMenu(Menu menu){
-        //menu.add(1 , 1, 100, "Graph");
-        menu.add(1, 1, 200, "AI");
-        menu.add(1, 1, 300, "IM");
-        menu.add(1 , 1, 400, "JSON");
-        menu.add(1, 1, 500, "Sensor");
-        menu.add(1, 1, 600, "Broadcast");
-        return super.onCreateOptionsMenu(menu);
-    }
-
-    public boolean onOptionsItemSelected(android.view.MenuItem item) {
-        String tit = item.getTitle().toString();
-
-        Intent shaw;
-
-        if (tit.equalsIgnoreCase("AI")) {
-            shaw = new Intent(this, AIActivity.class);
-        } else if (tit.equalsIgnoreCase("IM")) {
-            shaw = new Intent(this, AIActivity.class);
-        } else if (tit.equalsIgnoreCase("JSON")) {
-            shaw = new Intent(this, JSONactivity.class);
-        } else if (tit.equalsIgnoreCase("Sensor")) {
-            shaw = new Intent(this, SensorActivity.class);
-        } else if (tit.equalsIgnoreCase("Broadcast")) {
-            shaw = new Intent(this, BrodcasterActivity.class);
-        } else {
-            shaw = new Intent(this, MainActivity.class);
-        }
-        startActivity(shaw);
-
-        return super.onOptionsItemSelected(item);
-    }
-
 }

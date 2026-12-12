@@ -8,7 +8,7 @@ import static org.junit.Assert.*;
 public class ExampleUnitTest {
     @Test
     public void produceChart_test() {
-        DataPoint[] points = MainActivity.produceChart();
+        DataPoint[] points = ChartActivity.produceChart();
         assertNotNull(points);
         assertEquals(100, points.length);
         for (int i = 0; i < points.length; i++) {

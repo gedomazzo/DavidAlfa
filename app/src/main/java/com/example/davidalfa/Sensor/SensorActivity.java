@@ -1,8 +1,6 @@
-package com.example.davidalfa;
+package com.example.davidalfa.Sensor;
 
-import android.content.Intent;
 import android.os.Bundle;
-import android.view.Menu;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
@@ -12,12 +10,14 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.appcompat.app.AppCompatActivity;
+
+import com.example.davidalfa.BaseActivity;
+import com.example.davidalfa.R;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 
-public class SensorActivity extends AppCompatActivity {
+public class SensorActivity extends BaseActivity {
 
     TextView gyro;
     Button start;
@@ -68,7 +68,6 @@ public class SensorActivity extends AppCompatActivity {
         state = true;
         sensor.cleanData();
 
-
         Thread thread = new Thread() {
             @Override
             public void run() {
@@ -88,40 +87,5 @@ public class SensorActivity extends AppCompatActivity {
     public void Finish(View view) {
         state = false;
         adapter.notifyDataSetChanged();
-    }
-
-    @Override
-    public boolean onCreateOptionsMenu(Menu menu){
-        menu.add(1 , 1, 100, "Graph");
-        menu.add(1, 1, 200, "AI");
-        menu.add(1, 1, 300, "IM");
-        menu.add(1 , 1, 400, "JSON");
-        //menu.add(1, 1, 500, "Sensor");
-        menu.add(1, 1, 600, "Broadcast");
-        return super.onCreateOptionsMenu(menu);
-    }
-
-    public boolean onOptionsItemSelected(android.view.MenuItem item) {
-        String tit = item.getTitle().toString();
-
-        Intent shaw;
-
-        if (tit.equals("Ai")) {
-            //shaw = new Intent(this, Show.class);
-        } else if (tit.equals("IM")) {
-            shaw = new Intent(this, AIActivity.class);
-        } else if (tit.equals("JSON")) {
-            shaw = new Intent(this, JSONactivity.class);
-        } else if (tit.equals("Sensor")) {
-            shaw = new Intent(this, SensorActivity.class);
-        } else if (tit.equals("Broadcast")) {
-            shaw = new Intent(this, BrodcasterActivity.class);
-            startActivity(shaw);
-        } else {
-            shaw = new Intent(this, MainActivity.class);
-        }
-        //startActivity(shaw);
-
-        return super.onOptionsItemSelected(item);
     }
 }
