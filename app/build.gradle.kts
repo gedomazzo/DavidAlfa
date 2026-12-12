@@ -56,6 +56,7 @@ dependencies {
     implementation(libs.material)
     implementation("com.jjoe64:graphview:4.2.2")
     implementation("com.google.ai.client.generativeai:generativeai:0.9.0")
+    implementation("com.google.mlkit:object-detection:17.0.2")
     testImplementation(libs.junit)
     androidTestImplementation(libs.espresso.core)
     androidTestImplementation(libs.ext.junit)
