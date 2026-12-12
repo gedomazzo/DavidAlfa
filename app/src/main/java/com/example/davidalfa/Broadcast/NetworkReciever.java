@@ -1,4 +1,4 @@
-package com.example.davidalfa;
+package com.example.davidalfa.Broadcast;
 
 import android.content.BroadcastReceiver;
 import android.content.Context;

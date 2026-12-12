@@ -1,9 +1,12 @@
-package com.example.davidalfa;
+package com.example.davidalfa.JSON;
 
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
 import android.widget.EditText;
+
+import com.example.davidalfa.BaseActivity;
+import com.example.davidalfa.R;
 
 import org.json.JSONException;
 import org.json.JSONObject;

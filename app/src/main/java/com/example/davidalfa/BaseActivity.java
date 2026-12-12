@@ -7,8 +7,11 @@ import android.view.MenuItem;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.davidalfa.AI.AIActivity;
+import com.example.davidalfa.Chart.ChartActivity;
+import com.example.davidalfa.JSON.JSONactivity;
 import com.example.davidalfa.ML.MLactivity;
 import com.example.davidalfa.Sensor.SensorActivity;
+import com.example.davidalfa.Broadcast.BrodcasterActivity;
 
 public class BaseActivity extends AppCompatActivity {
 

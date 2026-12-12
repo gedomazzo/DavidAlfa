@@ -1,4 +1,4 @@
-package com.example.davidalfa;
+package com.example.davidalfa.Broadcast;
 
 import android.content.IntentFilter;
 import android.net.ConnectivityManager;
@@ -6,6 +6,9 @@ import android.net.wifi.WifiManager;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.TextView;
+
+import com.example.davidalfa.BaseActivity;
+import com.example.davidalfa.R;
 
 public class BrodcasterActivity extends BaseActivity {
     private TextView conn;

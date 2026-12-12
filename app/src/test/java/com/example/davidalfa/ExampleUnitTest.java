@@ -1,6 +1,8 @@
 package com.example.davidalfa;
 
 import org.junit.Test;
+
+import com.example.davidalfa.Chart.ChartActivity;
 import com.jjoe64.graphview.series.DataPoint;
 
 import static org.junit.Assert.*;

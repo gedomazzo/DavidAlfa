@@ -14,7 +14,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.AppCompat.DayNight.DarkActionBar">
         <activity
-            android:name=".ChartActivity"
+            android:name=".Chart.ChartActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
@@ -32,17 +32,17 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".BrodcasterActivity"
+            android:name=".Broadcast.BrodcasterActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
         <receiver
-            android:name=".NetworkReciever"
+            android:name=".Broadcast.NetworkReciever"
             android:enabled="true"
             android:exported="true" />
 
         <activity
-            android:name=".JSONactivity"
+            android:name=".JSON.JSONactivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
